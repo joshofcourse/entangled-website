@@ -2,6 +2,35 @@
    Design frame is 1440 x 920. The hero stage is built at that size and scaled
    to the viewport by --s (set in js/main.js). */
 
+@font-face {
+  font-family: "Söhne";
+  src: url("../fonts/Sohne-Buch.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Söhne";
+  src: url("../fonts/Sohne-Kraftig.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Söhne";
+  src: url("../fonts/Sohne-Halbfett.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Söhne";
+  src: url("../fonts/Sohne-Dreiviertelfett.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-intro: #220a05;
   --bg-1: #211c10;
@@ -18,7 +47,7 @@
   --line-2: #baa6f3;
   --bg: var(--bg-intro);
   --s: 1;      /* stage scale */
-  --font: "CircularXX Trial", "CircularXX", "Circular Std", "Circular", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --font: "Söhne", "Sohne", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -254,18 +283,102 @@ html.bg-fade, html.bg-fade body { transition: background-color .5s ease; }
 .outro__bg::after { content: ""; flex: 1; margin-top: -1px; background: #fff; }
 .outro__body {
   position: relative;
-  margin-top: calc(-42 * var(--u));       /* the logo sits just inside the foot of the wave */
-  padding: 0 24px max(140px, calc(385 * var(--u)));
+  margin-top: calc(-299 * var(--u));      /* the heading sits just inside the foot of the wave */
+  padding: 0 24px max(72px, calc(144 * var(--u)));
+  color: #25191b;
   opacity: 0;
-  transition: opacity .25s ease .3s;      /* arrives as the line finishes crossing */
+  transition: opacity .25s ease .3s;
 }
 .outro.is-drawn .outro__body { opacity: 1; }
 .outro:not(.is-drawn) .outro__body { transition: none; }
-.outro__logo {
-  display: block;
-  width: clamp(240px, 40.3vw, 580px);
-  height: auto;
-  margin: 0 auto;
+
+/* ---------- Our Brands cards ---------- */
+.brands__title {
+  margin: 0 0 39px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+.bcard {
+  --c: calc(100cqw / 1100);               /* 1 design pixel of the 1100 x 600 card */
+  container-type: inline-size;
+  position: relative;
+  width: min(1100px, 100%);
+  margin: 0 auto 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.bcard:last-child { margin-bottom: 0; }
+.bcard--griffin { background: #39162b; color: #fff; }
+.bcard::before { content: ""; display: block; padding-top: calc(600 / 1100 * 100%); }
+.bcard__copy {
+  position: absolute;
+  left: calc(56 * var(--c));
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(510 * var(--c));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(40 * var(--c));
+}
+.bcard--griffin .bcard__copy { width: calc(430 * var(--c)); }
+.bcard__logo { display: block; width: calc(397 * var(--c)); height: auto; }
+.bcard--griffin .bcard__logo { width: calc(346 * var(--c)); }
+.bcard__copy p {
+  margin: 0;
+  font-weight: 400;
+  font-size: max(14px, calc(20 * var(--c)));
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.bcard__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(40px, calc(48 * var(--c)));
+  padding: 0 max(18px, calc(24 * var(--c)));
+  border-radius: 40px;
+  background: #df2776;
+  color: #fff;
+  font-size: max(15px, calc(20 * var(--c)));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.bcard__btn:hover { transform: translateY(-1px); background: #c81f68; }
+.bcard__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bcard--griffin .bcard__btn { background: #fff; color: #39162b; }
+.bcard--griffin .bcard__btn:hover { background: #f3e9ee; }
+.bcard__art { position: absolute; display: block; height: auto; max-width: none; }
+.bcard__art--books { left: calc(379 * var(--c)); top: calc(64 * var(--c)); width: calc(721 * var(--c)); }
+.bcard__art--app { left: calc(618 * var(--c)); top: calc(119 * var(--c)); width: calc(426 * var(--c)); }
+
+@media (max-width: 760px) {
+  .outro__body { padding-inline: 16px; }
+  .brands__title { margin-bottom: 24px; font-size: 26px; }
+  .bcard { margin-bottom: 16px; }
+  .bcard::before { content: none; }
+  .bcard__copy {
+    position: static;
+    transform: none;
+    width: auto;
+    gap: 24px;
+    padding: 36px 24px 0;
+  }
+  .bcard--griffin .bcard__copy { width: auto; }
+  .bcard__logo { width: min(260px, 80%); }
+  .bcard--griffin .bcard__logo { width: min(220px, 70%); }
+  .bcard__copy p { font-size: 17px; }
+  .bcard__btn { min-height: 46px; padding: 0 22px; font-size: 17px; }
+  .bcard__art { position: static; }
+  .bcard__art--books { width: 118%; margin: 20px 0 28px -6%; }
+  .bcard__art--app { width: 84%; margin: 36px auto 0; }
 }
 
 @media (max-width: 700px) {
