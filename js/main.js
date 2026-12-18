@@ -17,8 +17,7 @@
   var DRAW_MS = 2200;
   var RETRACT_MS = 560;          // trailing line pulling in to leave just the e
   var IMAGE_AT = 0.5;            // how far through that pull the first image starts fading in
-  var CORNER = 16;               // corner radius the e's two cut ends ease to as the image fades in
-  var CORNER_MS = 350;
+  var CORNER = 16;               // corner radius on the line's two ends, the whole time
   var HALF_W = 78;               // half the line's stroke width
   var PARALLAX = 14;             // px (design units) the artwork drifts either side of centre per image
   var SETTLE_MS = 460;           // how long a new image takes to ease into place
@@ -58,20 +57,25 @@
   var stubLocalX = STUB_X + CAM_END - LINE_X;
   while (lenStub > 0 && linePath.getPointAtLength(lenStub).x > stubLocalX) lenStub -= 2;
 
-  // Show only the stretch of line between lengths a and b. While capR > 0 the stroke stops short of
-  // each end and a filled end piece with rounded outer corners finishes it off.
+  // Show only the stretch of line between lengths a and b. The stroke stops short of each end and a
+  // filled end piece with rounded outer corners finishes it off.
   var capA = document.getElementById('capA');
   var capB = document.getElementById('capB');
-  var lineA = 0, lineB = 0, capR = 0, capRun = 0;
+  var lineA = 0, lineB = 0, capR = CORNER;
   function dashFor(a, b) {
     return '0 ' + a.toFixed(1) + ' ' + Math.max(0, b - a).toFixed(1) + ' ' + (total + 100);
   }
   // end piece at length `at`, facing along the line (dir 1) or back along it (dir -1)
-  function capPath(at, dir, r) {
-    var P = linePath.getPointAtLength(at), Q = linePath.getPointAtLength(at - dir * 3);
-    var tx = P.x - Q.x, ty = P.y - Q.y, tl = Math.sqrt(tx * tx + ty * ty) || 1;
+  function capPath(path, at, dir, r, h) {
+    // Built as a straight continuation of the stroke's own cut end (r back from `at`), so the two
+    // always meet flush, even on tight curves.
+    var base = at - dir * r;
+    var B = path.getPointAtLength(base);
+    var F = path.getPointAtLength(base + dir * 1.5), Q = path.getPointAtLength(base - dir * 1.5);
+    var tx = F.x - Q.x, ty = F.y - Q.y, tl = Math.sqrt(tx * tx + ty * ty) || 1;
     tx /= tl; ty /= tl;
-    var nx = -ty, ny = tx, k = 0.5523, back = r + 2, h = HALF_W;
+    var P = { x: B.x + tx * r, y: B.y + ty * r };
+    var nx = -ty, ny = tx, k = 0.5523, back = r + 3;
     var pt = function (t, n) { return (P.x + tx * t + nx * n).toFixed(2) + ' ' + (P.y + ty * t + ny * n).toFixed(2); };
     return 'M ' + pt(-back, h) + ' L ' + pt(-r, h) +
       ' C ' + pt(-r * (1 - k), h) + ' ' + pt(0, h - r * (1 - k)) + ' ' + pt(0, h - r) +
@@ -89,25 +93,23 @@
       return;
     }
     linePath.style.strokeDasharray = dashFor(a + r, b - r);
-    capA.setAttribute('d', capPath(a, -1, r));
-    capB.setAttribute('d', capPath(b, 1, r));
+    capA.setAttribute('d', capPath(linePath, a, -1, r, HALF_W));
+    capB.setAttribute('d', capPath(linePath, b, 1, r, HALF_W));
   }
   function setLine(a, b) { lineA = a; lineB = b; renderLine(); }
-  // ease the end corners to a radius
-  function roundTo(target, ms) {
-    var run = ++capRun, from = capR;
-    if (reduced || !ms) { capR = target; renderLine(); return; }
-    var t0 = null;
-    requestAnimationFrame(function step(now) {
-      if (run !== capRun) return;
-      if (t0 === null) t0 = now;
-      var t = clamp((now - t0) / ms, 0, 1);
-      capR = from + (target - from) * easeInOut(t);
-      renderLine();
-      if (t < 1) requestAnimationFrame(step);
-    });
-  }
 
+  // The scroll-drawn lines further down: draw a path from its start up to `len`, with the same rounded tip.
+  function addTip(path) {
+    var tip = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    tip.setAttribute('class', 'tip');
+    path.parentNode.insertBefore(tip, path.nextSibling);
+    return tip;
+  }
+  function drawTo(path, tip, pathLen, len, halfW) {
+    var r = len < 2 * CORNER + 8 ? 0 : CORNER;
+    path.style.strokeDasharray = Math.max(0, len - r).toFixed(1) + ' ' + (pathLen + 100);
+    tip.setAttribute('d', r ? capPath(path, len, 1, r, halfW) : '');
+  }
   /* ---------- Stage scale ---------- */
   var state = -1;      // -1 = intro, 0..2 = images, 3 = line exits
   var scale = 1, visW = FRAME_W, shift = 0, cam = 0;
@@ -141,7 +143,6 @@
   function showImages(fromIntro) {
     body.classList.remove('is-intro', 'is-exit');
     if (!fromIntro) setLine(lenStub, lenE);      // (the intro is still pulling the tail in itself)
-    roundTo(CORNER, CORNER_MS);                  // corners soften in step with the fade
     clearTimeout(fillTimer);
     fillTimer = setTimeout(function () { body.classList.add('is-filled'); }, 380);
   }
@@ -153,7 +154,6 @@
       clearTimeout(fillTimer);
       body.classList.remove('is-filled');
       body.classList.add('is-exit');             // images fade back to the white e
-      roundTo(0, 280);                           // ...whose ends square off again as it starts to move
     } else {
       slides.forEach(function (sl, n) { sl.classList.toggle('is-on', n === i); });
       root.style.setProperty('--glow', 'var(' + GLOW[i] + ')');
@@ -281,9 +281,9 @@
     var glow = addGlow(svg0, 'story__band' + (svg0.classList.contains('story__line--2') ? ' story__band--2' : ''), 'story__glow', '[data-draw]');
     if (reduced) glow.style.setProperty('--p', 1);
     var len = path.getTotalLength();
-    path.style.strokeDasharray = len + ' ' + len;
-    path.style.strokeDashoffset = reduced ? 0 : len;
-    return { el: path, svg: path.ownerSVGElement, len: len, glow: glow };
+    var tip = addTip(path);
+    drawTo(path, tip, len, reduced ? len : 0, 75);
+    return { el: path, svg: path.ownerSVGElement, len: len, glow: glow, tip: tip };
   });
 
   /* ---------- Closing: the last line sweeps across quickly and floods the page white ---------- */
@@ -295,10 +295,10 @@
   addGlow(outroWave, '', 'outro__glow', '#outroLine');
   var outroLen = outroLine.getTotalLength();
   var outroDrawn = false, outroRun = 0;
-  outroLine.style.strokeDasharray = outroLen + ' ' + outroLen;
+  var outroTip = addTip(outroLine);
   function paintOutro(t) {
     var len = outroLen * t;
-    outroLine.style.strokeDashoffset = outroLen - len;
+    drawTo(outroLine, outroTip, outroLen, len, 250);
     // the white background panel slides in from the right with its leading edge on the line's tip
     var x = t >= 1 ? 0 : outroLine.getPointAtLength(len).x;
     outroBg.style.setProperty('--tx', clamp(x / 1440 * 100, 0, 112).toFixed(2) + '%');
@@ -377,7 +377,7 @@
     draws.forEach(function (d) {
       var r = d.svg.getBoundingClientRect();
       var p = clamp((vh * 0.95 - r.top) / (vh * 0.55 + r.height * 0.5), 0, 1);
-      d.el.style.strokeDashoffset = d.len * (1 - p);
+      drawTo(d.el, d.tip, d.len, d.len * p, 75);
       d.glow.style.setProperty('--p', p.toFixed(3));
     });
   }
@@ -404,7 +404,6 @@
   if (reduced) {
     fills.forEach(function (f) { f.spans.forEach(function (s) { s.style.opacity = 1; }); });
     body.classList.add('is-brand');
-    capR = CORNER;
     endIntro();
   } else {
     root.classList.add('is-locked');

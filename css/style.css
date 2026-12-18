@@ -231,6 +231,10 @@ html.bg-fade, html.bg-fade body { transition: background-color .5s ease; }
   stroke-linejoin: round;
 }
 
+/* rounded tip pieces on the scroll-drawn lines (shaped in JS) */
+.story__line .tip { fill: currentColor; stroke: none; }
+.outro__wave .tip { fill: #fff; stroke: none; }
+
 /* ---------- Closing ---------- */
 .outro { --u: calc(100vw / 1440); position: relative; }
 .outro__glow { transition: opacity .5s ease; }
