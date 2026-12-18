@@ -291,7 +291,7 @@
   var outro = document.getElementById('outro');
   var outroWave = document.getElementById('outroWave');
   var outroLine = document.getElementById('outroLine');
-  var outroWipe = document.getElementById('outroWipe');
+  var outroBg = document.getElementById('outroBg');
   addGlow(outroWave, '', 'outro__glow', '#outroLine');
   var outroLen = outroLine.getTotalLength();
   var outroDrawn = false, outroRun = 0;
@@ -299,10 +299,9 @@
   function paintOutro(t) {
     var len = outroLen * t;
     outroLine.style.strokeDashoffset = outroLen - len;
-    // the white below the line is uncovered from the right edge up to the line's tip
-    var x = t >= 1 ? -100 : outroLine.getPointAtLength(len).x;
-    outroWipe.setAttribute('x', x.toFixed(1));
-    outroWipe.setAttribute('width', (1700 - x).toFixed(1));
+    // the white background panel slides in from the right with its leading edge on the line's tip
+    var x = t >= 1 ? 0 : outroLine.getPointAtLength(len).x;
+    outroBg.style.setProperty('--tx', clamp(x / 1440 * 100, 0, 112).toFixed(2) + '%');
   }
   function setOutro(on) {
     if (on === outroDrawn) return;

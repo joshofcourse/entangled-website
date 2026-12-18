@@ -83,10 +83,11 @@
 
   <!-- Closing: a last line sweeps across quickly and floods the page white -->
   <section class="outro" id="outro">
+    <!-- white background: a full-size panel that slides in from the right, its leading edge riding the line's tip -->
+    <div class="outro__bg" id="outroBg" aria-hidden="true">
+      <svg viewBox="0 2500 1440 700"><path d="M 1612 2887.1 C 1345.5 2631.6 1147 3025 758 2908.5 C 369 2792 258 3025.5 -219 2778 L -219 3210 L 1612 3210 Z"/></svg>
+    </div>
     <svg class="outro__wave" id="outroWave" viewBox="0 2500 1440 700" aria-hidden="true">
-      <defs><clipPath id="outroClip"><rect id="outroWipe" x="1700" y="2400" width="0" height="900"/></clipPath></defs>
-      <!-- everything below the line, revealed in step with it -->
-      <path class="outro__fill" clip-path="url(#outroClip)" d="M 1612 2887.1 C 1345.5 2631.6 1147 3025 758 2908.5 C 369 2792 258 3025.5 -219 2778 L -219 3210 L 1612 3210 Z"/>
       <!-- draws right to left -->
       <path class="outro__line" id="outroLine" d="M 1612 2887.1 C 1345.5 2631.6 1147 3025 758 2908.5 C 369 2792 258 3025.5 -219 2778"/>
     </svg>
