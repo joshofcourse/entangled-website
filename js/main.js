@@ -385,14 +385,6 @@
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }
 
-  /* ---------- Review control: gradient glows on/off ---------- */
-  var glowToggle = document.getElementById('glowToggle');
-  // always loads switched off; the toggle only lasts until the next reload
-  glowToggle.checked = false;
-  function applyGlow() { root.classList.toggle('no-glow', !glowToggle.checked); }
-  glowToggle.addEventListener('change', applyGlow);
-  applyGlow();
-
   /* ---------- Boot ---------- */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);

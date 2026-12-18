@@ -273,52 +273,6 @@ html.bg-fade, html.bg-fade body { transition: background-color .5s ease; }
   .story__band--2 { margin-block: 40px 56px; }
 }
 
-/* ---------- Review control (bottom left) ---------- */
-.review {
-  position: fixed;
-  z-index: 20;
-  left: 16px;
-  bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 14px 9px 10px;
-  border-radius: 999px;
-  background: rgba(20, 16, 18, .78);
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 20px rgba(0, 0, 0, .3);
-  color: #fff;
-  font-size: 14px;
-  line-height: 1;
-  letter-spacing: 0;
-  cursor: pointer;
-  user-select: none;
-}
-.review input { position: absolute; opacity: 0; pointer-events: none; }
-.review__switch {
-  position: relative;
-  width: 34px;
-  height: 20px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .25);
-  transition: background-color .2s ease;
-}
-.review__switch::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform .2s ease;
-}
-.review input:checked + .review__switch { background: #c9367a; }
-.review input:checked + .review__switch::after { transform: translateX(14px); }
-.review input:focus-visible + .review__switch { outline: 2px solid #fff; outline-offset: 2px; }
-
 @media (prefers-reduced-motion: reduce) {
   .e, .headline, .outro__body { transition: none; }
   html.bg-fade, html.bg-fade body { transition: none; }
