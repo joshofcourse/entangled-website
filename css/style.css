@@ -209,9 +209,9 @@ html.bg-fade, html.bg-fade body { transition: background-color .5s ease; }
   margin: 0;
   text-align: center;
   font-size: 64px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 .headline { transition: opacity .35s ease; }
@@ -235,6 +235,7 @@ html.bg-fade, html.bg-fade body { transition: background-color .5s ease; }
   line-height: 1.2;
   text-wrap: balance;
 }
+.brand, .story__text { font-weight: 600; letter-spacing: 0; }
 .story__text .w { opacity: .2; }
 
 .story__band { color: var(--line-1); position: relative; margin: calc(20 * var(--u)) 0 calc(28 * var(--u)); }
@@ -296,9 +297,9 @@ html.bg-fade, html.bg-fade body { transition: background-color .5s ease; }
 .brands__title {
   margin: 0 0 39px;
   font-size: 32px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -.01em;
+  letter-spacing: 0;
   text-align: center;
 }
 .bcard {
