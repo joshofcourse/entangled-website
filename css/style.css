@@ -1,0 +1,312 @@
+/* Entangled — brand intro page
+   Design frame is 1440 x 920. The hero stage is built at that size and scaled
+   to the viewport by --s (set in js/main.js). */
+
+:root {
+  --bg-intro: #220a05;
+  --bg-1: #211c10;
+  --bg-2: #63309a;
+  --bg-3: #0d2242;
+  --glow-1: #ffea00;
+  --glow-2: #fa72ff;
+  --glow-3: #65fff0;
+  --glow: var(--glow-1);
+  --glow-blur: 125px;   /* Figma drop shadow blur 250 */
+  --bg-story: #220a05;      /* through the first, orange line */
+  --bg-story-2: #0a031e;    /* from the second, lilac line on */
+  --line-1: #efaf4f;
+  --line-2: #baa6f3;
+  --bg: var(--bg-intro);
+  --s: 1;      /* stage scale */
+  --font: "CircularXX Trial", "CircularXX", "Circular Std", "Circular", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+html.is-locked, html.is-locked body { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: var(--font);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* Only the hand-off into the manifesto fades; image changes cut hard. */
+html.bg-fade, html.bg-fade body { transition: background-color .5s ease; }
+
+/* ---------- Brand ---------- */
+.brand {
+  position: fixed;
+  z-index: 10;
+  top: clamp(18px, 4vh, 37px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  font-size: clamp(22px, 2.78vw, 40px);
+  line-height: 1.2;
+  transition: opacity .5s ease;
+}
+.brand__mark { width: .78em; height: .85em; fill: #fff; }
+.is-intro:not(.is-brand) .brand { opacity: 0; }
+.in-story .brand { opacity: 0; pointer-events: none; }
+
+/* ---------- Hero ---------- */
+.hero { height: 480vh; height: 480svh; }
+.hero__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 920px;
+  transform: translate(-50%, -50%) scale(calc(var(--s) * var(--z, 1)));   /* --z: scroll zoom */
+  will-change: transform;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 1440px;
+  height: 920px;
+  overflow: visible;
+}
+.line path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 156;
+}
+/* Glow copy of the line. Drawn at 1/8 size over three frame-widths, blurred, then scaled back up:
+   the same 125px blur as the other glows, without re-blurring a full-size layer every frame. */
+.line-glow {
+  position: absolute;
+  left: -1440px;
+  top: -460px;
+  width: 540px;
+  height: 230px;
+  transform: scale(8);
+  transform-origin: 0 0;
+  filter: blur(15.6px);
+  opacity: .25;
+  pointer-events: none;
+}
+.line-glow path { fill: none; stroke: #fff; stroke-width: 156; }
+.is-filled .line-glow { visibility: hidden; }
+.no-glow .line-glow { display: none; }
+
+.line .line__cap { fill: #fff; stroke: none; }
+.is-filled .line { visibility: hidden; }   /* images cover it exactly; hiding avoids a white fringe */
+
+/* Images inside the drawn e. The mask never moves; the artwork drifts behind it (--py, --ps set in JS). */
+.e {
+  position: absolute;
+  inset: 0;
+  transform: translateX(var(--ex, 0px));   /* follows the camera nudge on narrow screens */
+  transition: opacity .35s ease;
+}
+.is-intro .e, .is-exit .e { opacity: 0; }
+.is-exit .e { transition-duration: .2s; }
+
+/* Soft coloured glow behind the e: the e shape, blurred. Static, so it is only rasterised on colour change. */
+.e__glow {
+  position: absolute;
+  left: 420px;
+  top: 0;
+  width: 640px;
+  height: 800px;
+  opacity: .25;
+  filter: blur(var(--glow-blur));
+  pointer-events: none;
+}
+.e__glow i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--glow);
+  -webkit-mask: url(../img/mask-e.png) 0 0 / 100% 100% no-repeat;
+          mask: url(../img/mask-e.png) 0 0 / 100% 100% no-repeat;
+}
+.no-glow .e__glow, .no-glow .story__glow, .no-glow .outro__glow { display: none; }
+
+.slide { position: absolute; inset: 0; visibility: hidden; }
+.slide.is-on { visibility: visible; }
+.slide__layer {
+  position: absolute;
+  left: 420px;
+  top: 0;
+  width: 640px;
+  height: 800px;
+  -webkit-mask: url(../img/mask-e.png) 0 0 / 100% 100% no-repeat;
+          mask: url(../img/mask-e.png) 0 0 / 100% 100% no-repeat;
+}
+.slide__layer--figure {
+  -webkit-mask-image: url(../img/mask-figure.png);
+          mask-image: url(../img/mask-figure.png);
+}
+.slide__move {
+  position: absolute;
+  inset: 0;
+  transform-origin: 322px 460px;   /* centre of the e */
+  transform: translate3d(0, calc(var(--py, 0) * 1px), 0) scale(var(--ps, 1));
+  will-change: transform;
+}
+.slide__move--back { transform: translate3d(0, calc(var(--py, 0) * .3px), 0); }
+.slide img {
+  position: absolute;
+  left: 16px;
+  width: 608px;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.headline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 407px;
+  margin: 0;
+  text-align: center;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.headline { transition: opacity .35s ease; }
+.is-intro .headline, .is-exit .headline { opacity: 0; }
+
+/* ---------- Manifesto ---------- */
+.story {
+  --u: calc(100vw / 1440);
+  /* starts rising over the pinned hero while the line is still leaving */
+  position: relative;
+  margin-top: -75vh;
+  margin-top: -75svh;
+  padding: 12vh 0 max(90px, calc(186 * var(--u)));
+  overflow: hidden;
+}
+.story__text {
+  width: min(86vw, clamp(320px, 55.56vw, 1090px));
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(26px, 3.89vw, 76px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.story__text .w { opacity: .2; }
+
+.story__band { color: var(--line-1); position: relative; margin: calc(20 * var(--u)) 0 calc(28 * var(--u)); }
+.story__band--2 { color: var(--line-2); margin: calc(62 * var(--u)) 0 calc(158 * var(--u)); }
+.story__line { position: relative; display: block; width: 100%; height: auto; }
+/* white glow around each line: a blurred copy underneath that fades up as the line draws (--p) */
+.story__glow, .outro__glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: calc(.25 * var(--p, 0));
+  filter: blur(calc(125 * var(--u)));
+  pointer-events: none;
+}
+.story__glow svg, .outro__glow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.story__glow path, .outro__glow path { fill: none; stroke: currentColor; stroke-width: 150; }
+.outro__glow { color: #fff; }
+.story__line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 150;
+  stroke-linejoin: round;
+}
+
+/* ---------- Closing ---------- */
+.outro { --u: calc(100vw / 1440); position: relative; }
+.outro__glow { transition: opacity .5s ease; }
+.outro.is-drawn .outro__glow { --p: 1; }
+.outro__wave { position: relative; display: block; width: 100%; height: auto; overflow: hidden; }
+.outro__line, .outro__glow path { fill: none; stroke: #fff; stroke-width: 500; }
+.outro__fill { fill: #fff; }
+.outro__body {
+  position: relative;
+  margin-top: calc(-42 * var(--u));       /* the logo sits just inside the foot of the wave */
+  padding: 0 24px max(140px, calc(385 * var(--u)));
+  background: #fff;
+  opacity: 0;
+  transition: opacity .25s ease .3s;      /* arrives as the line finishes crossing */
+}
+.outro.is-drawn .outro__body { opacity: 1; }
+.outro:not(.is-drawn) .outro__body { transition: none; }
+.outro__logo {
+  display: block;
+  width: clamp(240px, 40.3vw, 580px);
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+  .story__band { margin-block: 28px; }
+  .story__band--2 { margin-block: 40px 56px; }
+}
+
+/* ---------- Review control (bottom left) ---------- */
+.review {
+  position: fixed;
+  z-index: 20;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 10px;
+  border-radius: 999px;
+  background: rgba(20, 16, 18, .78);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 20px rgba(0, 0, 0, .3);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  user-select: none;
+}
+.review input { position: absolute; opacity: 0; pointer-events: none; }
+.review__switch {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .25);
+  transition: background-color .2s ease;
+}
+.review__switch::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .2s ease;
+}
+.review input:checked + .review__switch { background: #c9367a; }
+.review input:checked + .review__switch::after { transform: translateX(14px); }
+.review input:focus-visible + .review__switch { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .e, .headline, .outro__body { transition: none; }
+  html.bg-fade, html.bg-fade body { transition: none; }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="no-glow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entangled — A Storysharing Brand</title>
+<meta name="description" content="We turn words into worlds. A story isn’t something you read. It’s somewhere you go.">
+<meta name="theme-color" content="#220a05">
+<link rel="preload" as="image" href="img/s1-scene.webp">
+<link rel="preload" as="image" href="img/mask-e.png">
+<link rel="preload" as="image" href="img/mask-figure.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-intro">
+
+<header class="brand" aria-label="Entangled">
+  <svg class="brand__mark" viewBox="0 0 31 34" aria-hidden="true"><path d="M 18.81 0.32 C 25.97 -1.45 31.51 4.45 30.14 11.4 C 29.26 16.35 25.41 19.93 20.78 21.49 C 18.55 22.24 16.26 22.59 13.95 22.66 C 13.97 22.76 13.99 22.86 14.01 22.96 C 14.27 23.97 14.8 24.88 15.78 25.23 C 19.09 26.41 22.19 24.04 24.65 21.42 C 25.12 20.92 25.92 20.89 26.42 21.37 L 30.63 25.42 C 31.11 25.87 31.13 26.63 30.67 27.11 C 28.98 28.86 25.75 31.97 21.39 33.45 C 18.43 34.45 15.06 34 12.2 32.83 C 9.06 31.53 6.62 28.71 5.6 25.57 C 5.18 24.29 4.94 23 4.85 21.71 C 3.47 21.41 2.11 21.05 0.78 20.59 C 0.18 20.39 -0.13 19.74 0.06 19.15 L 2 13.06 C 2.19 12.46 2.81 12.11 3.43 12.26 C 4.42 12.51 5.43 12.76 6.44 12.98 C 7.13 11.3 8.01 9.69 9.01 8.21 C 11.41 4.68 14.41 1.51 18.81 0.32 Z"/></svg>
+  <span class="brand__word">entangled</span>
+</header>
+
+<main>
+  <!-- Pinned hero: intro line, then the e with images -->
+  <section class="hero" id="hero">
+    <div class="hero__pin">
+      <div class="stage" id="stage">
+
+        <!-- white glow for the line: a small blurred copy scaled up, so it stays cheap while the line moves -->
+        <svg class="line-glow" viewBox="-1440 -460 4320 1840" aria-hidden="true">
+          <g id="cameraGlow"><path id="lineGlow" transform="translate(-132 244.2)" d=""/></g>
+        </svg>
+
+        <svg class="line" id="line" viewBox="0 0 1440 920" aria-hidden="true">
+          <g id="camera">
+            <path id="linePath" transform="translate(-132 244.2)" d=""/>
+            <!-- rounded end pieces, shaped in JS while the e is at rest -->
+            <path class="line__cap" id="capA" transform="translate(-132 244.2)" d=""/>
+            <path class="line__cap" id="capB" transform="translate(-132 244.2)" d=""/>
+          </g>
+        </svg>
+
+        <!-- Images sit inside the e the line has just drawn. Each slide is two layers:
+             the scene, masked to the e stroke, and the figures, masked to the e plus everything above it
+             so heads break out of the top. Layers are 640 x 800 at (420, 0) in the 1440 x 920 frame. -->
+        <div class="e" id="e">
+          <div class="e__glow" aria-hidden="true"><i></i></div>
+          <div class="slide is-on">
+            <div class="slide__layer slide__layer--scene"><div class="slide__move"><img src="img/s1-scene.webp" alt="" style="top:116px;height:688px"></div></div>
+            <div class="slide__layer slide__layer--figure"><div class="slide__move"><img src="img/s1-figure.webp" alt="Two characters in dark leather armour, embracing" style="top:80px;height:724px"></div></div>
+          </div>
+          <div class="slide">
+            <div class="slide__layer slide__layer--scene"><div class="slide__move"><img src="img/s2-scene.webp" alt="" style="top:116px;height:688px"></div></div>
+            <div class="slide__layer slide__layer--figure"><div class="slide__move"><img src="img/s2-figure.webp" alt="An illustrated couple standing back to back" style="top:80px;height:724px"></div></div>
+          </div>
+          <div class="slide">
+            <div class="slide__layer slide__layer--scene"><div class="slide__move slide__move--back"><img src="img/s3-scene.webp" alt="" style="top:116px;height:688px"></div></div>
+            <div class="slide__layer slide__layer--figure"><div class="slide__move"><img src="img/s3-figure.webp" alt="A young woman with curly hair and a pink scarf" style="top:80px;height:724px"></div></div>
+          </div>
+        </div>
+
+        <h1 class="headline" id="headline">A Storysharing Brand</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="story" id="story">
+    <p class="story__text" data-fill>We turn words into worlds. A story isn’t something you read. It’s somewhere you go.</p>
+
+    <svg class="story__line" viewBox="0 556 1440 568" aria-hidden="true">
+      <!-- draws right to left -->
+      <path data-draw d="M 1612 794.1 C 1101 304.1 434 1252.1 -111 978.1"/>
+    </svg>
+
+    <p class="story__text" data-fill>Every story we share, and every character we meet, becomes bigger than any one of us.</p>
+
+    <svg class="story__line story__line--2" viewBox="0 1415 1440 540" aria-hidden="true">
+      <!-- draws left to right -->
+      <path data-draw d="M -77 1515.94 C 483 1882.94 805 1628.94 941 1720.94 C 1077 1812.94 914 1924.94 816 1812.94 C 718 1700.94 951 1313.94 1481 1628.94"/>
+    </svg>
+
+    <p class="story__text" data-fill>We exist to build those worlds, and the communities who call them home.</p>
+  </section>
+
+  <!-- Closing: a last line sweeps across quickly and floods the page white -->
+  <section class="outro" id="outro">
+    <svg class="outro__wave" id="outroWave" viewBox="0 2500 1440 700" aria-hidden="true">
+      <defs><clipPath id="outroClip"><rect id="outroWipe" x="1700" y="2400" width="0" height="900"/></clipPath></defs>
+      <!-- everything below the line, revealed in step with it -->
+      <path class="outro__fill" clip-path="url(#outroClip)" d="M 1612 2887.1 C 1345.5 2631.6 1147 3025 758 2908.5 C 369 2792 258 3025.5 -219 2778 L -219 3210 L 1612 3210 Z"/>
+      <!-- draws right to left -->
+      <path class="outro__line" id="outroLine" d="M 1612 2887.1 C 1345.5 2631.6 1147 3025 758 2908.5 C 369 2792 258 3025.5 -219 2778"/>
+    </svg>
+    <div class="outro__body">
+      <img class="outro__logo" src="img/entangled-publishing.png" alt="Entangled Publishing" width="580" height="120" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<!-- Review control: switch the gradient glows on and off -->
+<label class="review" id="review">
+  <input type="checkbox" id="glowToggle">
+  <span class="review__switch" aria-hidden="true"></span>
+  <span class="review__label">Gradient</span>
+</label>
+
+<script src="js/main.js"></script>
+</body>
+</html>
